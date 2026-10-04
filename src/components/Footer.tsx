@@ -1,7 +1,11 @@
 import React from 'react';
-import { Sparkles, MapPin, Award } from 'lucide-react';
+import { Award, BarChart3, Home } from 'lucide-react';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onSelectTab: (tab: 'home' | 'model-kpi') => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
   return (
     <footer className="bg-[#080d19] border-t border-slate-800 text-slate-400 py-12 md:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -11,9 +15,15 @@ export const Footer: React.FC = () => {
           {/* Brand & Academic Note */}
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-display text-xl font-bold text-white tracking-tight">
+              <button 
+                onClick={() => {
+                  onSelectTab('home');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="font-display text-xl font-bold text-white tracking-tight hover:text-emerald-400 transition-colors text-left"
+              >
                 Ideal City <span className="text-emerald-400 text-xs font-sans font-semibold uppercase tracking-wider ml-1">IDC</span>
-              </span>
+              </button>
             </div>
             <p className="mt-2 text-xs text-slate-400 max-w-md leading-relaxed">
               Študentský inovačný projekt pre súťaž Smart City technológií. Webová platforma, čo mení sťažnosti na reálne opravy na 2 kliky.
@@ -22,21 +32,51 @@ export const Footer: React.FC = () => {
 
           {/* Clean Navigation Mirror */}
           <div className="flex flex-wrap gap-x-8 gap-y-2 text-xs font-medium text-slate-300">
-            <a href="#problem" className="hover:text-emerald-400 transition-colors">
+            <button 
+              onClick={() => {
+                onSelectTab('home');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="hover:text-emerald-400 transition-colors flex items-center gap-1.5"
+            >
+              <Home className="w-3.5 h-3.5" />
+              <span>O projekte</span>
+            </button>
+
+            <a 
+              href="#problem" 
+              onClick={() => onSelectTab('home')}
+              className="hover:text-emerald-400 transition-colors"
+            >
               Problém &amp; Analytika
             </a>
-            <a href="#features" className="hover:text-emerald-400 transition-colors">
+
+            <a 
+              href="#features" 
+              onClick={() => onSelectTab('home')}
+              className="hover:text-emerald-400 transition-colors"
+            >
               Funkcie &amp; AI
             </a>
-            <a href="#simulator" className="hover:text-emerald-400 transition-colors">
-              AI Simulátor
-            </a>
-            <a href="#heatmap" className="hover:text-emerald-400 transition-colors">
+
+            <a 
+              href="#heatmap" 
+              onClick={() => onSelectTab('home')}
+              className="hover:text-emerald-400 transition-colors"
+            >
               Heatmapa samosprávy
             </a>
-            <a href="#audience" className="hover:text-emerald-400 transition-colors">
-              Cieľová skupina
-            </a>
+
+            <button 
+              onClick={() => {
+                onSelectTab('model-kpi');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors flex items-center gap-1.5"
+            >
+              <BarChart3 className="w-3.5 h-3.5" />
+              <span>Model &amp; KPI</span>
+            </button>
           </div>
 
         </div>
@@ -45,7 +85,7 @@ export const Footer: React.FC = () => {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div className="flex items-center gap-2">
             <Award className="w-4 h-4 text-emerald-400" />
-            <span>Univerzitný inovačný projekt · Pripravené pre hodnotiacu komisiu</span>
+            <span>Univerzitný inovačný projekt · Model realizácie &amp; Kvantitatívne KPI</span>
           </div>
 
           <div className="flex items-center gap-4">
