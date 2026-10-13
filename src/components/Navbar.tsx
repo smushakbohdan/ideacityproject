@@ -71,28 +71,28 @@ export const Navbar: React.FC<NavbarProps> = ({
             </>
           ) : (
             <>
-              <button
-                onClick={() => {
-                  const el = document.querySelector('section');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
+              <a
+                href="#model-agile"
                 className="text-slate-300 hover:text-white transition-colors"
               >
                 Model Agile
-              </button>
-              <button
-                onClick={() => {
-                  const el = document.querySelectorAll('section')[1];
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
+              </a>
+              <a
+                href="#kpi-section"
                 className="text-slate-300 hover:text-white transition-colors"
               >
                 Metriky KPI
-              </button>
+              </a>
+              <a
+                href="#swot"
+                className="text-cyan-400 hover:text-cyan-300 transition-colors font-medium"
+              >
+                SWOT Analýza
+              </a>
             </>
           )}
 
-          {/* Main Tab 2: Model & KPI */}
+          {/* Main Tab 2: Model, KPI & SWOT */}
           <button
             onClick={() => handleNavClick('model-kpi')}
             className={`flex items-center gap-1.5 py-1 px-2.5 rounded-md transition-colors relative ${
@@ -102,7 +102,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           >
             <BarChart3 className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Model &amp; KPI</span>
+            <span>Model, KPI &amp; SWOT</span>
           </button>
         </nav>
 
@@ -158,7 +158,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 activeTab === 'model-kpi' ? 'bg-emerald-400 text-slate-950' : 'bg-slate-800 text-slate-300'
               }`}
             >
-              Model &amp; KPI
+              Model, KPI &amp; SWOT
             </button>
           </div>
 
@@ -201,8 +201,28 @@ export const Navbar: React.FC<NavbarProps> = ({
               </a>
             </>
           ) : (
-            <div className="py-2 text-xs text-slate-400">
-              Zobrazená podstránka: Model realizácie Agile a 5 kľúčových metrík (KPI).
+            <div className="py-2 space-y-2 text-sm">
+              <a
+                href="#model-agile"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-slate-200 hover:text-emerald-400 font-medium"
+              >
+                1. Model Agile
+              </a>
+              <a
+                href="#kpi-section"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-slate-200 hover:text-emerald-400 font-medium"
+              >
+                2. Metriky KPI
+              </a>
+              <a
+                href="#swot"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-cyan-400 hover:text-cyan-300 font-medium"
+              >
+                3. SWOT Analýza
+              </a>
             </div>
           )}
 

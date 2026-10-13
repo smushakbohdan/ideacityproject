@@ -75,7 +75,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
               className="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors flex items-center gap-1.5"
             >
               <BarChart3 className="w-3.5 h-3.5" />
-              <span>Model &amp; KPI</span>
+              <span>Model, KPI &amp; SWOT</span>
             </button>
           </div>
 
@@ -85,7 +85,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div className="flex items-center gap-2">
             <Award className="w-4 h-4 text-emerald-400" />
-            <span>Univerzitný inovačný projekt · Model realizácie &amp; Kvantitatívne KPI</span>
+            <span>Univerzitný inovačný projekt · Model realizácie, Kvantitatívne KPI &amp; SWOT</span>
           </div>
 
           <div className="flex items-center gap-4">
