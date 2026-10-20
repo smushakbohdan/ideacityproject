@@ -7,10 +7,11 @@ import { InteractiveSimulator } from './components/InteractiveSimulator';
 import { MunicipalHeatmap } from './components/MunicipalHeatmap';
 import { TargetAudience } from './components/TargetAudience';
 import { ModelAndKPI } from './components/ModelAndKPI';
+import { GanttChart } from './components/GanttChart';
 import { Footer } from './components/Footer';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'home' | 'model-kpi'>('home');
+  const [activeTab, setActiveTab] = useState<'home' | 'model-kpi' | 'gantt'>('home');
 
   const scrollToSection = (id: string) => {
     if (activeTab !== 'home') {
@@ -41,9 +42,9 @@ export default function App() {
         onOpenSimulator={() => scrollToSection('simulator')}
       />
 
-      {/* Main Content Area: Toggle between 'home' presentation and 'model-kpi' management & metrics */}
+      {/* Main Content Area: Toggle between 'home', 'model-kpi', and 'gantt' */}
       <main className="flex-1">
-        {activeTab === 'home' ? (
+        {activeTab === 'home' && (
           <>
             {/* 1. Hero Section with Name, Acronym & verbatim annotation under 200 chars */}
             <Hero
@@ -66,9 +67,23 @@ export default function App() {
             {/* 4. Target Audience: Citizens vs. Local Governments + Savings Calculator */}
             <TargetAudience />
           </>
-        ) : (
-          /* New Subpage / Tab: Model realizácie Agile a 5 kľúčových metrík (KPI) */
+        )}
+
+        {activeTab === 'model-kpi' && (
           <ModelAndKPI
+            onBackToHome={() => {
+              setActiveTab('home');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onNavigateToGantt={() => {
+              setActiveTab('gantt');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
+
+        {activeTab === 'gantt' && (
+          <GanttChart
             onBackToHome={() => {
               setActiveTab('home');
               window.scrollTo({ top: 0, behavior: 'smooth' });

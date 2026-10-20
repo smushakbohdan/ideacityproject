@@ -1,8 +1,8 @@
 import React from 'react';
-import { Award, BarChart3, Home } from 'lucide-react';
+import { Award, BarChart3, Home, Calendar } from 'lucide-react';
 
 interface FooterProps {
-  onSelectTab: (tab: 'home' | 'model-kpi') => void;
+  onSelectTab: (tab: 'home' | 'model-kpi' | 'gantt') => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
@@ -31,7 +31,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
           </div>
 
           {/* Clean Navigation Mirror */}
-          <div className="flex flex-wrap gap-x-8 gap-y-2 text-xs font-medium text-slate-300">
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-slate-300">
             <button 
               onClick={() => {
                 onSelectTab('home');
@@ -77,6 +77,17 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
               <BarChart3 className="w-3.5 h-3.5" />
               <span>Model, KPI &amp; SWOT</span>
             </button>
+
+            <button 
+              onClick={() => {
+                onSelectTab('gantt');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="text-amber-400 hover:text-amber-300 font-semibold transition-colors flex items-center gap-1.5"
+            >
+              <Calendar className="w-3.5 h-3.5" />
+              <span>Harmonogram (Gantt)</span>
+            </button>
           </div>
 
         </div>
@@ -85,7 +96,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div className="flex items-center gap-2">
             <Award className="w-4 h-4 text-emerald-400" />
-            <span>Univerzitný inovačný projekt · Model realizácie, Kvantitatívne KPI &amp; SWOT</span>
+            <span>Univerzitný inovačný projekt · Model realizácie, KPI, SWOT &amp; Ganttov diagram</span>
           </div>
 
           <div className="flex items-center gap-4">

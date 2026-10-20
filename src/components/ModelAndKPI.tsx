@@ -10,15 +10,17 @@ import {
   ShieldCheck, 
   BarChart3, 
   ArrowRight,
-  TrendingUp
+  TrendingUp,
+  Calendar
 } from 'lucide-react';
 import { SwotAnalysis } from './SwotAnalysis';
 
 interface ModelAndKPIProps {
   onBackToHome: () => void;
+  onNavigateToGantt?: () => void;
 }
 
-export const ModelAndKPI: React.FC<ModelAndKPIProps> = ({ onBackToHome }) => {
+export const ModelAndKPI: React.FC<ModelAndKPIProps> = ({ onBackToHome, onNavigateToGantt }) => {
   const kpis = [
     {
       id: 'kpi-1',
@@ -148,6 +150,15 @@ export const ModelAndKPI: React.FC<ModelAndKPIProps> = ({ onBackToHome }) => {
               <TrendingUp className="w-3.5 h-3.5 text-cyan-400" />
               <span>03. SWOT Analýza</span>
             </a>
+            {onNavigateToGantt && (
+              <button
+                onClick={onNavigateToGantt}
+                className="px-3.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/40 hover:border-amber-400 text-xs font-medium text-amber-300 hover:text-white transition-colors flex items-center gap-1.5 shadow-sm"
+              >
+                <Calendar className="w-3.5 h-3.5 text-amber-400" />
+                <span>04. Harmonogram &amp; Gantt</span>
+              </button>
+            )}
           </div>
         </div>
 
