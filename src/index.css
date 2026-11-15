@@ -29,3 +29,13 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #334155;
 }
+
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+

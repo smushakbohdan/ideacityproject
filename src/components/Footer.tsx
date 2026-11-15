@@ -1,13 +1,14 @@
 import React from 'react';
-import { Award, BarChart3, Home, Calendar } from 'lucide-react';
+import { Award, BarChart3, Home, Calendar, FileCheck2 } from 'lucide-react';
+import type { AppTab } from '../App';
 
 interface FooterProps {
-  onSelectTab: (tab: 'home' | 'model-kpi' | 'gantt') => void;
+  onSelectTab: (tab: AppTab) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
   return (
-    <footer className="bg-[#080d19] border-t border-slate-800 text-slate-400 py-12 md:py-16">
+    <footer className="bg-[#080d19] border-t border-slate-800 text-slate-400 py-12 md:py-16 print:hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-slate-800/80">
@@ -88,6 +89,17 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
               <Calendar className="w-3.5 h-3.5" />
               <span>Harmonogram (Gantt)</span>
             </button>
+
+            <button 
+              onClick={() => {
+                onSelectTab('business-feasibility');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="text-cyan-400 hover:text-cyan-300 font-semibold transition-colors flex items-center gap-1.5"
+            >
+              <FileCheck2 className="w-3.5 h-3.5" />
+              <span>Business Case &amp; Feasibility</span>
+            </button>
           </div>
 
         </div>
@@ -96,7 +108,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div className="flex items-center gap-2">
             <Award className="w-4 h-4 text-emerald-400" />
-            <span>Univerzitný inovačný projekt · Model realizácie, KPI, SWOT &amp; Ganttov diagram</span>
+            <span>Univerzitný inovačný projekt · Model realizácie, KPI, SWOT, Gantt &amp; Business Case</span>
           </div>
 
           <div className="flex items-center gap-4">

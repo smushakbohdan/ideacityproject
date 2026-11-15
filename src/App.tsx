@@ -8,10 +8,18 @@ import { MunicipalHeatmap } from './components/MunicipalHeatmap';
 import { TargetAudience } from './components/TargetAudience';
 import { ModelAndKPI } from './components/ModelAndKPI';
 import { GanttChart } from './components/GanttChart';
+import { BusinessFeasibility } from './components/BusinessFeasibility';
 import { Footer } from './components/Footer';
 
+export type AppTab = 'home' | 'model-kpi' | 'gantt' | 'business-feasibility';
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'home' | 'model-kpi' | 'gantt'>('home');
+  const [activeTab, setActiveTab] = useState<AppTab>('home');
+
+  const navigateToTab = (tab: AppTab) => {
+    setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const scrollToSection = (id: string) => {
     if (activeTab !== 'home') {
@@ -31,18 +39,15 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B1120] text-slate-100 flex flex-col font-sans selection:bg-emerald-500 selection:text-white">
+    <div className="min-h-screen bg-[#0B1120] text-slate-100 flex flex-col font-sans selection:bg-emerald-500 selection:text-white print:bg-white print:text-slate-900">
       {/* Top Navigation Bar with Subpage Tab Switcher */}
       <Navbar
         activeTab={activeTab}
-        onSelectTab={(tab) => {
-          setActiveTab(tab);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
+        onSelectTab={navigateToTab}
         onOpenSimulator={() => scrollToSection('simulator')}
       />
 
-      {/* Main Content Area: Toggle between 'home', 'model-kpi', and 'gantt' */}
+      {/* Main Content Area: Toggle between 'home', 'model-kpi', 'gantt', and 'business-feasibility' */}
       <main className="flex-1">
         {activeTab === 'home' && (
           <>
@@ -71,33 +76,29 @@ export default function App() {
 
         {activeTab === 'model-kpi' && (
           <ModelAndKPI
-            onBackToHome={() => {
-              setActiveTab('home');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            onNavigateToGantt={() => {
-              setActiveTab('gantt');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onBackToHome={() => navigateToTab('home')}
+            onNavigateToGantt={() => navigateToTab('gantt')}
           />
         )}
 
         {activeTab === 'gantt' && (
           <GanttChart
-            onBackToHome={() => {
-              setActiveTab('home');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onBackToHome={() => navigateToTab('home')}
+          />
+        )}
+
+        {activeTab === 'business-feasibility' && (
+          <BusinessFeasibility
+            onBackToHome={() => navigateToTab('home')}
+            onNavigateToGantt={() => navigateToTab('gantt')}
+            onNavigateToModelKpi={() => navigateToTab('model-kpi')}
           />
         )}
       </main>
 
       {/* Clean Footer */}
       <Footer
-        onSelectTab={(tab) => {
-          setActiveTab(tab);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
+        onSelectTab={navigateToTab}
       />
     </div>
   );

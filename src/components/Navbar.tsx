@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Menu, X, ArrowUpRight, BarChart3, Home, Calendar, Workflow } from 'lucide-react';
+import { Menu, X, ArrowUpRight, BarChart3, Home, Calendar, FileCheck2 } from 'lucide-react';
+import type { AppTab } from '../App';
 
 interface NavbarProps {
-  activeTab: 'home' | 'model-kpi' | 'gantt';
-  onSelectTab: (tab: 'home' | 'model-kpi' | 'gantt') => void;
+  activeTab: AppTab;
+  onSelectTab: (tab: AppTab) => void;
   onOpenSimulator: () => void;
 }
 
@@ -14,7 +15,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const handleNavClick = (tab: 'home' | 'model-kpi' | 'gantt', hash?: string) => {
+  const handleNavClick = (tab: AppTab, hash?: string) => {
     onSelectTab(tab);
     setMobileMenuOpen(false);
     if (hash) {
@@ -28,24 +29,24 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#0B1120]/90 backdrop-blur-md border-b border-slate-800/80 transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
+    <header className="sticky top-0 z-50 bg-[#0B1120]/90 backdrop-blur-md border-b border-slate-800/80 transition-all print:hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-6">
         
         {/* Zone 1: Single text wordmark */}
         <button 
           onClick={() => handleNavClick('home')}
-          className="font-display text-xl font-bold tracking-tight text-white hover:text-emerald-400 transition-colors whitespace-nowrap flex items-center text-left"
+          className="font-display text-xl font-bold tracking-tight text-white hover:text-emerald-400 transition-colors whitespace-nowrap shrink-0 flex items-center text-left"
         >
           Ideal City <span className="text-emerald-400 font-sans text-xs font-semibold uppercase tracking-wider ml-1.5">IDC</span>
         </button>
 
-        {/* Zone 2: Navigation Links & Subpage Tab Switchers */}
-        <nav className="hidden lg:flex items-center gap-6 text-sm font-medium">
+        {/* Zone 2: Primary 4 Subpage Tabs */}
+        <nav className="hidden lg:flex items-center gap-3 xl:gap-5 text-sm font-medium">
           
-          {/* Main Tab 1: Domov / O projekte */}
+          {/* Tab 1: Domov / O projekte */}
           <button
             onClick={() => handleNavClick('home')}
-            className={`transition-colors py-1 relative whitespace-nowrap ${
+            className={`transition-colors py-1.5 px-2 relative whitespace-nowrap shrink-0 ${
               activeTab === 'home'
                 ? 'text-white font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-emerald-400'
                 : 'text-slate-300 hover:text-white'
@@ -54,90 +55,52 @@ export const Navbar: React.FC<NavbarProps> = ({
             Domov / O projekte
           </button>
 
-          {activeTab === 'home' && (
-            <>
-              <a href="#problem" className="text-slate-300 hover:text-white transition-colors">
-                Problém
-              </a>
-              <a href="#features" className="text-slate-300 hover:text-white transition-colors">
-                Funkcie &amp; AI
-              </a>
-              <a href="#heatmap" className="text-slate-300 hover:text-white transition-colors">
-                Heatmapa
-              </a>
-            </>
-          )}
-
-          {activeTab === 'model-kpi' && (
-            <>
-              <a href="#model-agile" className="text-slate-300 hover:text-white transition-colors">
-                Model Agile
-              </a>
-              <a href="#kpi-section" className="text-slate-300 hover:text-white transition-colors">
-                Metriky KPI
-              </a>
-              <a href="#swot" className="text-cyan-400 hover:text-cyan-300 transition-colors font-medium">
-                SWOT Analýza
-              </a>
-            </>
-          )}
-
-          {activeTab === 'gantt' && (
-            <>
-              <button
-                onClick={() => {
-                  const el = document.querySelector('#gantt-root');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="text-slate-300 hover:text-white transition-colors"
-              >
-                Časová os
-              </button>
-              <button
-                onClick={() => {
-                  const el = document.querySelector('table');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="text-slate-300 hover:text-white transition-colors"
-              >
-                Matica WBS
-              </button>
-            </>
-          )}
-
-          {/* Main Tab 2: Model, KPI & SWOT */}
+          {/* Tab 2: Model, KPI & SWOT */}
           <button
             onClick={() => handleNavClick('model-kpi')}
-            className={`flex items-center gap-1.5 py-1 px-2.5 rounded-md transition-colors whitespace-nowrap ${
+            className={`flex items-center gap-1.5 py-1.5 px-2.5 rounded-md transition-colors whitespace-nowrap shrink-0 ${
               activeTab === 'model-kpi'
                 ? 'bg-slate-800 text-emerald-400 font-semibold border border-emerald-500/40 shadow-sm'
                 : 'text-slate-300 hover:text-white bg-slate-900/50 border border-slate-800'
             }`}
           >
-            <BarChart3 className="w-3.5 h-3.5 text-emerald-400" />
+            <BarChart3 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
             <span>Model, KPI &amp; SWOT</span>
           </button>
 
-          {/* Main Tab 3: Harmonogram (Gantt) */}
+          {/* Tab 3: Harmonogram (Gantt) */}
           <button
             onClick={() => handleNavClick('gantt')}
-            className={`flex items-center gap-1.5 py-1 px-2.5 rounded-md transition-colors whitespace-nowrap ${
+            className={`flex items-center gap-1.5 py-1.5 px-2.5 rounded-md transition-colors whitespace-nowrap shrink-0 ${
               activeTab === 'gantt'
                 ? 'bg-amber-500/15 text-amber-300 font-semibold border border-amber-500/40 shadow-sm'
                 : 'text-slate-300 hover:text-white bg-slate-900/50 border border-slate-800'
             }`}
           >
-            <Calendar className="w-3.5 h-3.5 text-amber-400" />
+            <Calendar className="w-3.5 h-3.5 text-amber-400 shrink-0" />
             <span>Harmonogram (Gantt)</span>
+          </button>
+
+          {/* Tab 4: Business Case & Feasibility */}
+          <button
+            onClick={() => handleNavClick('business-feasibility')}
+            className={`flex items-center gap-1.5 py-1.5 px-2.5 rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              activeTab === 'business-feasibility'
+                ? 'bg-cyan-500/15 text-cyan-300 font-semibold border border-cyan-500/40 shadow-sm'
+                : 'text-slate-300 hover:text-white bg-slate-900/50 border border-slate-800'
+            }`}
+          >
+            <FileCheck2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+            <span>Business Case &amp; Feasibility</span>
           </button>
         </nav>
 
         {/* Zone 3: Primary action button */}
-        <div className="hidden sm:flex items-center gap-3">
+        <div className="hidden sm:flex items-center gap-3 shrink-0">
           {activeTab === 'home' ? (
             <button
               onClick={onOpenSimulator}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold tracking-wide text-slate-900 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-colors shadow-sm whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-emerald-400"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold tracking-wide text-slate-900 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-colors shadow-sm whitespace-nowrap shrink-0 focus:outline-none focus:ring-2 focus:ring-emerald-400"
             >
               <span>Vyskúšať podnet</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -145,7 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           ) : (
             <button
               onClick={() => handleNavClick('home')}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold tracking-wide text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors shadow-sm whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold tracking-wide text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors shadow-sm whitespace-nowrap shrink-0"
             >
               <Home className="w-3.5 h-3.5 text-emerald-400" />
               <span>O projekte</span>
@@ -170,30 +133,38 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="lg:hidden border-b border-slate-800 bg-[#0F172A] px-5 py-4 space-y-3">
           
           {/* Segmented tab switch buttons */}
-          <div className="pb-3 border-b border-slate-800 grid grid-cols-3 gap-1.5">
+          <div className="pb-3 border-b border-slate-800 grid grid-cols-2 gap-2">
             <button
               onClick={() => handleNavClick('home')}
-              className={`py-2 text-center text-[11px] font-semibold rounded-lg transition-colors ${
+              className={`py-2 px-2 text-center text-xs font-semibold rounded-lg transition-colors ${
                 activeTab === 'home' ? 'bg-emerald-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300'
               }`}
             >
-              Domov
+              Domov / O projekte
             </button>
             <button
               onClick={() => handleNavClick('model-kpi')}
-              className={`py-2 text-center text-[11px] font-semibold rounded-lg transition-colors ${
+              className={`py-2 px-2 text-center text-xs font-semibold rounded-lg transition-colors ${
                 activeTab === 'model-kpi' ? 'bg-emerald-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300'
               }`}
             >
-              Model &amp; KPI
+              Model, KPI &amp; SWOT
             </button>
             <button
               onClick={() => handleNavClick('gantt')}
-              className={`py-2 text-center text-[11px] font-semibold rounded-lg transition-colors ${
+              className={`py-2 px-2 text-center text-xs font-semibold rounded-lg transition-colors ${
                 activeTab === 'gantt' ? 'bg-amber-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300'
               }`}
             >
-              Gantt
+              Harmonogram (Gantt)
+            </button>
+            <button
+              onClick={() => handleNavClick('business-feasibility')}
+              className={`py-2 px-2 text-center text-xs font-semibold rounded-lg transition-colors ${
+                activeTab === 'business-feasibility' ? 'bg-cyan-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300'
+              }`}
+            >
+              Business Case &amp; Feasibility
             </button>
           </div>
 
@@ -264,11 +235,37 @@ export const Navbar: React.FC<NavbarProps> = ({
           )}
 
           {activeTab === 'gantt' && (
-            <div className="py-2 space-y-2 text-sm">
-              <div className="text-xs text-amber-300 font-semibold mb-1">Harmonogram projektu:</div>
+            <div className="py-2 space-y-1 text-sm">
+              <div className="text-xs text-amber-300 font-semibold">Harmonogram projektu:</div>
               <div className="text-xs text-slate-300">
-                12 týždňov · 8 úloh · Kritická cesta: T1 &rarr; T2 &rarr; T4 &rarr; T6 &rarr; T7 &rarr; T8
+                9 týždňov · 10 úloh (A až J) · Kritická cesta: A &rarr; B &rarr; C &rarr; D &rarr; E &rarr; G &rarr; H &rarr; I &rarr; J
               </div>
+            </div>
+          )}
+
+          {activeTab === 'business-feasibility' && (
+            <div className="py-2 space-y-2 text-sm">
+              <a
+                href="#bc-problem-goals"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-slate-200 hover:text-cyan-400 font-medium"
+              >
+                1. Business Case: Problém a ciele
+              </a>
+              <a
+                href="#bc-competition"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-slate-200 hover:text-cyan-400 font-medium"
+              >
+                2. Analýza konkurencie
+              </a>
+              <a
+                href="#fs-pillars"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-slate-200 hover:text-cyan-400 font-medium"
+              >
+                3. Feasibility Study (Technická, Organizačná, Časová)
+              </a>
             </div>
           )}
 
