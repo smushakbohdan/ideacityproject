@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, X, ArrowUpRight, BarChart3, Home, Calendar, FileCheck2 } from 'lucide-react';
+import { Menu, X, ArrowUpRight, BarChart3, Home, Calendar, FileCheck2, ShieldAlert, Coins } from 'lucide-react';
 import type { AppTab } from '../App';
 
 interface NavbarProps {
@@ -30,20 +30,20 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-50 bg-[#0B1120]/90 backdrop-blur-md border-b border-slate-800/80 transition-all print:hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
         
         {/* Zone 1: Single text wordmark */}
         <button 
           onClick={() => handleNavClick('home')}
-          className="font-display text-xl font-bold tracking-tight text-white hover:text-emerald-400 transition-colors whitespace-nowrap shrink-0 flex items-center text-left"
+          className="font-display text-lg xl:text-xl font-bold tracking-tight text-white hover:text-emerald-400 transition-colors whitespace-nowrap shrink-0 flex items-center text-left"
         >
           Ideal City <span className="text-emerald-400 font-sans text-xs font-semibold uppercase tracking-wider ml-1.5">IDC</span>
         </button>
 
-        {/* Zone 2: Primary 4 Subpage Tabs */}
-        <nav className="hidden lg:flex items-center gap-3 xl:gap-5 text-sm font-medium">
+        {/* Zone 2: Primary 6 Subpage Tabs */}
+        <nav className="hidden xl:flex items-center gap-2 text-xs font-medium">
           
-          {/* Tab 1: Domov / O projekte */}
+          {/* Tab 1: Domov */}
           <button
             onClick={() => handleNavClick('home')}
             className={`transition-colors py-1.5 px-2 relative whitespace-nowrap shrink-0 ${
@@ -52,7 +52,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 : 'text-slate-300 hover:text-white'
             }`}
           >
-            Domov / O projekte
+            Domov
           </button>
 
           {/* Tab 2: Model, KPI & SWOT */}
@@ -68,7 +68,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span>Model, KPI &amp; SWOT</span>
           </button>
 
-          {/* Tab 3: Harmonogram (Gantt) */}
+          {/* Tab 3: Gantt */}
           <button
             onClick={() => handleNavClick('gantt')}
             className={`flex items-center gap-1.5 py-1.5 px-2.5 rounded-md transition-colors whitespace-nowrap shrink-0 ${
@@ -78,7 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           >
             <Calendar className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-            <span>Harmonogram (Gantt)</span>
+            <span>Gantt</span>
           </button>
 
           {/* Tab 4: Business Case & Feasibility */}
@@ -93,6 +93,32 @@ export const Navbar: React.FC<NavbarProps> = ({
             <FileCheck2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
             <span>Business Case &amp; Feasibility</span>
           </button>
+
+          {/* Tab 5: Analýza rizík */}
+          <button
+            onClick={() => handleNavClick('risk-analysis')}
+            className={`flex items-center gap-1.5 py-1.5 px-2.5 rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              activeTab === 'risk-analysis'
+                ? 'bg-rose-500/15 text-rose-300 font-semibold border border-rose-500/40 shadow-sm'
+                : 'text-slate-300 hover:text-white bg-slate-900/50 border border-slate-800'
+            }`}
+          >
+            <ShieldAlert className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+            <span>Analýza rizík</span>
+          </button>
+
+          {/* Tab 6: Finančná analýza */}
+          <button
+            onClick={() => handleNavClick('financial-analysis')}
+            className={`flex items-center gap-1.5 py-1.5 px-2.5 rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              activeTab === 'financial-analysis'
+                ? 'bg-emerald-500/15 text-emerald-300 font-semibold border border-emerald-500/40 shadow-sm'
+                : 'text-slate-300 hover:text-white bg-slate-900/50 border border-slate-800'
+            }`}
+          >
+            <Coins className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            <span>Finančná analýza</span>
+          </button>
         </nav>
 
         {/* Zone 3: Primary action button */}
@@ -100,7 +126,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {activeTab === 'home' ? (
             <button
               onClick={onOpenSimulator}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold tracking-wide text-slate-900 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-colors shadow-sm whitespace-nowrap shrink-0 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold tracking-wide text-slate-900 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-colors shadow-sm whitespace-nowrap shrink-0 focus:outline-none focus:ring-2 focus:ring-emerald-400"
             >
               <span>Vyskúšať podnet</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -108,7 +134,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           ) : (
             <button
               onClick={() => handleNavClick('home')}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold tracking-wide text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors shadow-sm whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold tracking-wide text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors shadow-sm whitespace-nowrap shrink-0"
             >
               <Home className="w-3.5 h-3.5 text-emerald-400" />
               <span>O projekte</span>
@@ -116,8 +142,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           )}
         </div>
 
-        {/* Mobile menu trigger */}
-        <div className="lg:hidden flex items-center">
+        {/* Mobile / Tablet menu trigger */}
+        <div className="xl:hidden flex items-center">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2 text-slate-400 hover:text-white focus:outline-none"
@@ -128,12 +154,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Mobile drawer */}
+      {/* Mobile / Tablet drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-slate-800 bg-[#0F172A] px-5 py-4 space-y-3">
+        <div className="xl:hidden border-b border-slate-800 bg-[#0F172A] px-5 py-4 space-y-3">
           
-          {/* Segmented tab switch buttons */}
-          <div className="pb-3 border-b border-slate-800 grid grid-cols-2 gap-2">
+          {/* Segmented tab switch buttons (6 tabs in 2x3 grid) */}
+          <div className="pb-3 border-b border-slate-800 grid grid-cols-2 sm:grid-cols-3 gap-2">
             <button
               onClick={() => handleNavClick('home')}
               className={`py-2 px-2 text-center text-xs font-semibold rounded-lg transition-colors ${
@@ -165,6 +191,22 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               Business Case &amp; Feasibility
+            </button>
+            <button
+              onClick={() => handleNavClick('risk-analysis')}
+              className={`py-2 px-2 text-center text-xs font-semibold rounded-lg transition-colors ${
+                activeTab === 'risk-analysis' ? 'bg-rose-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300'
+              }`}
+            >
+              Analýza rizík
+            </button>
+            <button
+              onClick={() => handleNavClick('financial-analysis')}
+              className={`py-2 px-2 text-center text-xs font-semibold rounded-lg transition-colors ${
+                activeTab === 'financial-analysis' ? 'bg-emerald-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300'
+              }`}
+            >
+              Finančná analýza
             </button>
           </div>
 
@@ -266,6 +308,24 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 3. Feasibility Study (Technická, Organizačná, Časová)
               </a>
+            </div>
+          )}
+
+          {activeTab === 'risk-analysis' && (
+            <div className="py-2 space-y-1 text-sm">
+              <div className="text-xs text-rose-300 font-semibold">Analýza rizík projektu:</div>
+              <div className="text-xs text-slate-300">
+                5 rizík (R01–R05) · 3 kritické · 2 vysoké · Priorita R = P × I
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'financial-analysis' && (
+            <div className="py-2 space-y-1 text-sm">
+              <div className="text-xs text-emerald-300 font-semibold">Finančná analýza (12 mesiacov):</div>
+              <div className="text-xs text-slate-300">
+                Výdavky 17 120 € · Financovanie 17 400 € · Bilancia +280 € · Break-even 4 mestá
+              </div>
             </div>
           )}
 

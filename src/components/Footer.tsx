@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, BarChart3, Home, Calendar, FileCheck2 } from 'lucide-react';
+import { Award, BarChart3, Home, Calendar, FileCheck2, ShieldAlert, Coins } from 'lucide-react';
 import type { AppTab } from '../App';
 
 interface FooterProps {
@@ -100,6 +100,28 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
               <FileCheck2 className="w-3.5 h-3.5" />
               <span>Business Case &amp; Feasibility</span>
             </button>
+
+            <button 
+              onClick={() => {
+                onSelectTab('risk-analysis');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="text-rose-400 hover:text-rose-300 font-semibold transition-colors flex items-center gap-1.5"
+            >
+              <ShieldAlert className="w-3.5 h-3.5" />
+              <span>Analýza rizík</span>
+            </button>
+
+            <button 
+              onClick={() => {
+                onSelectTab('financial-analysis');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors flex items-center gap-1.5"
+            >
+              <Coins className="w-3.5 h-3.5" />
+              <span>Finančná analýza</span>
+            </button>
           </div>
 
         </div>
@@ -108,7 +130,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div className="flex items-center gap-2">
             <Award className="w-4 h-4 text-emerald-400" />
-            <span>Univerzitný inovačný projekt · Model realizácie, KPI, SWOT, Gantt &amp; Business Case</span>
+            <span>Univerzitný inovačný projekt · Model, KPI, SWOT, Gantt, Business Case, Riziká &amp; Financie</span>
           </div>
 
           <div className="flex items-center gap-4">
