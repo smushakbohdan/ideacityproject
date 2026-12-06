@@ -37,5 +37,9 @@
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
 

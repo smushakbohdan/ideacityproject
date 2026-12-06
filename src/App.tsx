@@ -11,6 +11,8 @@ import { GanttChart } from './components/GanttChart';
 import { BusinessFeasibility } from './components/BusinessFeasibility';
 import { RiskAnalysis } from './components/RiskAnalysis';
 import { FinancialAnalysis } from './components/FinancialAnalysis';
+import { CommunicationPlan } from './components/CommunicationPlan';
+import { MarketingCampaign } from './components/MarketingCampaign';
 import { Footer } from './components/Footer';
 
 export type AppTab =
@@ -19,7 +21,9 @@ export type AppTab =
   | 'gantt'
   | 'business-feasibility'
   | 'risk-analysis'
-  | 'financial-analysis';
+  | 'financial-analysis'
+  | 'communication-plan'
+  | 'marketing-campaign';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('home');
@@ -119,6 +123,29 @@ export default function App() {
             onNavigateToGantt={() => navigateToTab('gantt')}
             onNavigateToBusiness={() => navigateToTab('business-feasibility')}
             onNavigateToRisks={() => navigateToTab('risk-analysis')}
+          />
+        )}
+
+        {activeTab === 'communication-plan' && (
+          <CommunicationPlan
+            onBackToHome={() => navigateToTab('home')}
+            onNavigateToModelKpi={() => navigateToTab('model-kpi')}
+            onNavigateToGantt={() => navigateToTab('gantt')}
+            onNavigateToBusiness={() => navigateToTab('business-feasibility')}
+            onNavigateToRisks={() => navigateToTab('risk-analysis')}
+            onNavigateToFinancial={() => navigateToTab('financial-analysis')}
+          />
+        )}
+
+        {activeTab === 'marketing-campaign' && (
+          <MarketingCampaign
+            onBackToHome={() => navigateToTab('home')}
+            onNavigateToModelKpi={() => navigateToTab('model-kpi')}
+            onNavigateToGantt={() => navigateToTab('gantt')}
+            onNavigateToBusiness={() => navigateToTab('business-feasibility')}
+            onNavigateToRisks={() => navigateToTab('risk-analysis')}
+            onNavigateToFinancial={() => navigateToTab('financial-analysis')}
+            onNavigateToCommunication={() => navigateToTab('communication-plan')}
           />
         )}
       </main>
